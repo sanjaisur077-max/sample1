@@ -1,0 +1,46 @@
+LDA C050H                 
+LDA C051H        
+MOV C,A          
+
+GCD_LOOP: MOV A,B
+CMP C
+JC LESS           
+JZ GCD_DONE       
+SUB C             
+MOV B,A           
+JMP GCD_LOOP
+
+LESS: MOV A,C
+SUB B             
+MOV C,A           
+JMP GCD_LOOP
+
+GCD_DONE: MOV D,B 
+
+LDA C050H
+MOV E,A           
+LDA C051H
+MOV H,A           
+
+MVI L,00H         
+MVI A,00H
+
+MUL_LOOP: ADD E   
+DCR H
+JNZ MUL_LOOP
+MOV L,A           
+
+MVI C,00H         
+MOV A,L
+
+DIV_LOOP: SUB D
+JC DIV_DONE
+INR C             
+JMP DIV_LOOP
+
+DIV_DONE: MOV A,C  
+STA C060H          
+MVI A,00H
+STA C061H           
+
+HLT
